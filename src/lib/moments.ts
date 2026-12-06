@@ -192,7 +192,7 @@ export const moments: Moment[] = [
     id: "rock-grinding",
     date: "January 2024",
     title: "Rock Grinding with Me",
-    description: "i miss rock - ex-cat dad",
+    description: "i miss rock",
     image: "/moments/rockgrinding.png",
     // wide desk shot — filling the card crops rock or the monitor out
     imageFit: "contain",
