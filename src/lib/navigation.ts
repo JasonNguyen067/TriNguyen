@@ -9,6 +9,7 @@ export const navLinks = [
   { label: "MOMENTS", href: "/moments" },
   { label: "GOALS", href: "/goals" },
   { label: "MUSIC", href: "/music" },
+  { label: "PLAN", href: "/plan" },
 ] as const satisfies readonly NavLink[];
 
 export type NavHref = (typeof navLinks)[number]["href"];
