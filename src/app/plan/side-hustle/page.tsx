@@ -1,37 +1,17 @@
 import type { Metadata } from "next";
-import CourseListCard from "@/components/ui/CourseListCard";
-import { sideHustleSections } from "@/lib/sideHustle";
+import PlanSectionGrid from "@/components/ui/PlanSectionGrid";
+import { getSideHustleSections } from "@/lib/sideHustle";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-type Section = (typeof sideHustleSections)[number];
-
-function PlanSection({ section }: { section: Section }) {
-  return (
-    <div className="mb-16">
-      <h2 className="mb-8 text-[11px] uppercase tracking-wider text-foreground/45">
-        {section.title}
-      </h2>
-
-      <div role="list" className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {section.groups.map((group) => (
-          <CourseListCard
-            key={group.id}
-            eyebrow={section.id}
-            title={group.title}
-            note={group.note}
-            courses={group.courses}
-            showCount={false}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
+// read the gitignored data file on every request, never at build time
+export const dynamic = "force-dynamic";
 
 export default function SideHustlePlanPage() {
+  const sideHustleSections = getSideHustleSections();
+
   return (
     <main className="pt-24">
       <section className="px-6 pb-24 pt-24 lg:px-12">
@@ -44,7 +24,12 @@ export default function SideHustlePlanPage() {
         </p>
 
         {sideHustleSections.map((section) => (
-          <PlanSection key={section.id} section={section} />
+          <PlanSectionGrid
+            key={section.id}
+            section={section}
+            eyebrow={section.id}
+            showCount={false}
+          />
         ))}
       </section>
     </main>

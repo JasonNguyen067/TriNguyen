@@ -39,3 +39,10 @@ export type StudyCourse = {
   /** the practice projects, in order */
   projects: string[];
 };
+
+/** a titled row of cards on a plan page */
+export type PlanSection = {
+  id: string;
+  title: string;
+  groups: CourseGroup[];
+};

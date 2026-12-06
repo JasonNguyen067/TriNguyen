@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import CourseListCard from "@/components/ui/CourseListCard";
-import { studyCourses } from "@/lib/selfStudy";
+import { getStudyCourses } from "@/lib/selfStudy";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// read the gitignored data file on every request, never at build time
+export const dynamic = "force-dynamic";
+
 export default function SelfStudyPlanPage() {
+  const studyCourses = getStudyCourses();
+
   return (
     <main className="pt-24">
       <section className="px-6 pb-24 pt-24 lg:px-12">

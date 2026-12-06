@@ -18,6 +18,11 @@ export const planPages: PlanPage[] = [
     blurb: "what i'm building on the side and the skills it takes.",
   },
   {
+    href: "/plan/projects",
+    title: "Project Plans",
+    blurb: "what i'm building now, what's next, and where my time goes.",
+  },
+  {
     href: "/plan/self-study",
     title: "Self-Study Courses",
     blurb: "public syllabi to relearn the fundamentals, every project done.",

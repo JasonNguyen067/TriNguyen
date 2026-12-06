@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import CourseListCard from "@/components/ui/CourseListCard";
 import type { Quarter } from "@/types/plan";
-import { coursesLeft, quarters, reminders, upperDivsDone } from "@/lib/plan";
+import { getSchoolPlan } from "@/lib/plan";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
+
+// read the gitignored data file on every request, never at build time
+export const dynamic = "force-dynamic";
 
 /** "co-op · 4 upper divs" — the tally shows only when a quarter has one */
 function quarterEyebrow({ status, upperDivs }: Quarter) {
@@ -15,6 +18,8 @@ function quarterEyebrow({ status, upperDivs }: Quarter) {
 }
 
 export default function SchoolPlanPage() {
+  const { quarters, upperDivsDone, coursesLeft, reminders } = getSchoolPlan();
+
   return (
     <main className="pt-24">
       <section className="px-6 pb-16 pt-24 lg:px-12">
