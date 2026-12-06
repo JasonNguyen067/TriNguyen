@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import CourseListCard from "@/components/ui/CourseListCard";
+import { lifeGoals } from "@/lib/lifeGoals";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -16,7 +18,17 @@ export default function LifePlanPage() {
           the long-term stuff, beyond school and work.
         </p>
 
-        <p className="text-xs text-foreground/45">nothing here yet</p>
+        <div role="list" className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {lifeGoals.map((goal) => (
+            <CourseListCard
+              key={goal.id}
+              eyebrow="goal"
+              title={goal.title}
+              note={goal.note}
+              courses={goal.courses}
+            />
+          ))}
+        </div>
       </section>
     </main>
   );
