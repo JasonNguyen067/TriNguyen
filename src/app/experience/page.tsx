@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ExperienceTimeline from "@/components/ui/ExperienceTimeline";
+import { courses } from "@/lib/education";
 import { involvementExperiences, workExperiences } from "@/lib/experience";
 import { navNumber } from "@/lib/navigation";
 
@@ -36,6 +37,22 @@ export default function ExperiencePage() {
             </h2>
             <ExperienceTimeline items={involvementExperiences} />
           </div>
+        </div>
+
+        <div className="mt-20">
+          <h2 className="mb-6 text-[11px] uppercase tracking-wider text-foreground/45">
+            Relevant Coursework
+          </h2>
+          <ul className="flex max-w-3xl flex-wrap gap-2">
+            {courses.map((course) => (
+              <li
+                key={course}
+                className="rounded-full border border-border px-3 py-1 text-xs text-foreground/70"
+              >
+                {course}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <p className="mt-20 max-w-xl border-t border-border pt-8 text-sm leading-relaxed text-foreground/70">
