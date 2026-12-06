@@ -25,3 +25,17 @@ export type CourseGroup = {
   count?: string;
   courses: string[];
 };
+
+/** a public course i'm working through on my own, projects and all */
+export type StudyCourse = {
+  id: string;
+  school: string;
+  /** "EECS 280" */
+  code: string;
+  title: string;
+  /** what it's for, in one line */
+  note: string;
+  status: "not started" | "in progress" | "done";
+  /** the practice projects, in order */
+  projects: string[];
+};

@@ -9,6 +9,8 @@ type CourseListCardProps = {
   note?: string;
   /** overrides the list length, for a number that isn't settled yet */
   count?: string;
+  /** false hides the number beside the title */
+  showCount?: boolean;
 };
 
 export default function CourseListCard({
@@ -17,6 +19,7 @@ export default function CourseListCard({
   courses,
   note,
   count,
+  showCount = true,
 }: CourseListCardProps) {
   return (
     <article
@@ -26,9 +29,11 @@ export default function CourseListCard({
       <Eyebrow className="mb-2 uppercase tracking-wider">{eyebrow}</Eyebrow>
       <div className="flex items-baseline justify-between gap-4">
         <h3 className="font-heading text-2xl text-foreground">{title}</h3>
-        <span className="font-heading text-2xl text-orange-400">
-          {count ?? courses.length}
-        </span>
+        {showCount && (
+          <span className="font-heading text-2xl text-orange-400">
+            {count ?? courses.length}
+          </span>
+        )}
       </div>
       {note && <p className="mt-1 text-xs text-foreground/45">{note}</p>}
 
