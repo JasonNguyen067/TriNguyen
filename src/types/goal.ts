@@ -7,6 +7,8 @@ export type Goal = {
   horizon: string;
   /** what the number actually means, or why it's the one being chased */
   note?: string;
+  /** live activity chart rendered under the card */
+  tracker?: "github";
 };
 
 export type GoalGroup = {

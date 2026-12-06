@@ -1,11 +1,14 @@
 import Eyebrow from "@/components/ui/Eyebrow";
+import type { ReactNode } from "react";
 import type { Goal } from "@/types/goal";
 
 type GoalCardProps = {
   goal: Goal;
+  /** extra content under the note, such as a live activity chart */
+  children?: ReactNode;
 };
 
-export default function GoalCard({ goal }: GoalCardProps) {
+export default function GoalCard({ goal, children }: GoalCardProps) {
   const { title, target, horizon, note } = goal;
 
   return (
@@ -27,6 +30,8 @@ export default function GoalCard({ goal }: GoalCardProps) {
           {note}
         </p>
       )}
+
+      {children && <div className="mt-6">{children}</div>}
     </article>
   );
 }
