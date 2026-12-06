@@ -2,6 +2,31 @@ import type { JournalEntry } from "@/types/journal";
 
 const entries: JournalEntry[] = [
   {
+    slug: "all-in",
+    date: "2026-11-26",
+    title: "all in",
+    summary: "good financials don't matter when everyone is scared",
+    tags: ["growth", "reflection"],
+    body: [
+      "i put my entire portfolio into nvidia. " +
+        "i was greedy, and i didn't do my due diligence or take proper measures before buying. " +
+        "then the stock crashed.",
+
+      "the crash itself was unpredictable, but how hard it hit me wasn't. " +
+        "with everything already in one position, i had nothing left to buy the dip with.",
+
+      "i also wasn't paying attention to market sentiment around ai, " +
+        "or taking note of the ipos coming, like anthropic's. " +
+        "now everyone is doubting ai stocks. " +
+        "nvidia's financials are good, but that doesn't matter when people are scared. " +
+        "you have to factor in how emotional and naive people can be, not just the numbers.",
+
+      "one of the dumbest mistakes i've made, and one of the biggest lessons. " +
+        "i'm glad jensen huang is back, and long term the stock still has a chance to bounce back. " +
+        "but next time i'm keeping cash on the side and watching the crowd, not just the balance sheet.",
+    ],
+  },
+  {
     slug: "sanity",
     date: "2026-11-10",
     title: "sanity",
