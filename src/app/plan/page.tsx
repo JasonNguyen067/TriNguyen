@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
 import CourseListCard from "@/components/ui/CourseListCard";
-import { coursesLeft, quarters } from "@/lib/plan";
+import type { Quarter } from "@/types/plan";
+import { coursesLeft, quarters, reminders, upperDivsDone } from "@/lib/plan";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
+
+/** "co-op · 4 upper divs" — the tally shows only when a quarter has one */
+function quarterEyebrow({ status, upperDivs }: Quarter) {
+  const total = upperDivs ? upperDivs.cs + upperDivs.in4matx : 0;
+  if (total === 0) return status;
+  return `${status} · ${total} upper div${total === 1 ? "" : "s"}`;
+}
 
 export default function PlanPage() {
   return (
@@ -20,7 +28,7 @@ export default function PlanPage() {
           {quarters.map((quarter) => (
             <CourseListCard
               key={quarter.id}
-              eyebrow={quarter.status}
+              eyebrow={quarterEyebrow(quarter)}
               title={quarter.term}
               courses={quarter.courses}
             />
@@ -30,17 +38,44 @@ export default function PlanPage() {
 
       <section className="px-6 pb-24 lg:px-12">
         <h2 className="mb-8 text-[11px] uppercase tracking-wider text-foreground/45">
-          Courses Left
+          Requirements
         </h2>
 
-        <div role="list" className="grid gap-4 md:grid-cols-2">
+        <div role="list" className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <CourseListCard
+            eyebrow="done"
+            title={upperDivsDone.title}
+            note={upperDivsDone.note}
+            count={upperDivsDone.count}
+            courses={upperDivsDone.courses}
+          />
           {coursesLeft.map((group) => (
             <CourseListCard
               key={group.id}
               eyebrow="left"
               title={group.title}
               note={group.note}
+              count={group.count}
               courses={group.courses}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="px-6 pb-24 lg:px-12">
+        <h2 className="mb-8 text-[11px] uppercase tracking-wider text-foreground/45">
+          Reminders
+        </h2>
+
+        <div role="list" className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {reminders.map((reminder) => (
+            <CourseListCard
+              key={reminder.id}
+              eyebrow="reminder"
+              title={reminder.title}
+              note={reminder.note}
+              count={reminder.count}
+              courses={reminder.courses}
             />
           ))}
         </div>
