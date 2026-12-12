@@ -3,6 +3,11 @@ import type { PlanPage } from "@/types/planPage";
 /** every private plan under /plan — add a page here and it shows on the index */
 export const planPages: PlanPage[] = [
   {
+    href: "/plan/winter-break",
+    title: "Winter Break Goals",
+    blurb: "neetcode, the topics left, fundamentals, and uvsa.",
+  },
+  {
     href: "/plan/school",
     title: "Course / School Plans",
     blurb: "classes quarter by quarter, upper divs left, co-op quarters.",
